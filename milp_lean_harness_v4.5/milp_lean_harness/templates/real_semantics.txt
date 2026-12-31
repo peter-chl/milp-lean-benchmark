@@ -1,0 +1,33 @@
+open Portable
+noncomputable section
+
+abbrev Val := String → ℝ
+
+def scalar (q : Scalar) : ℝ := (q.1 : ℝ) / q.2
+
+def linear (x : Val) (a : Terms) : ℝ :=
+  (a.map fun term => scalar term.2 * x term.1).sum
+
+def variableOK (x : Val) (v : Variable) : Prop :=
+  (match v.domain with
+   | .integer => ∃ k : ℤ, x v.name = (k : ℝ)
+   | .continuous => True) ∧
+  (∀ q ∈ v.lower, scalar q ≤ x v.name) ∧
+  (∀ q ∈ v.upper, x v.name ≤ scalar q)
+
+def rowOK (x : Val) (r : Row) : Prop :=
+  let a := linear x r.coefficients
+  let b := scalar r.rhs
+  match r.sense, r.signedRange with
+  | .eq, none => a = b
+  | .le, none => a ≤ b
+  | .ge, none => b ≤ a
+  | .le, some t => b - |scalar t| ≤ a ∧ a ≤ b
+  | .ge, some t => b ≤ a ∧ a ≤ b + |scalar t|
+  | .eq, some t => min b (b + scalar t) ≤ a ∧ a ≤ max b (b + scalar t)
+
+def Feasible (x : Val) : Prop :=
+  (∀ v ∈ model.variables, variableOK x v) ∧ (∀ r ∈ model.rows, rowOK x r)
+
+def objective (x : Val) : ℝ := scalar model.offset + linear x model.objective
+

@@ -1,0 +1,12 @@
+import Statement
+
+open Cert
+
+theorem MilpProof.result : MilpGoal.Statement.Obligation := by
+  rintro ⟨x, hx⟩
+  have eq := hx.1 demand (by native_decide)
+  have up := hx.2 ⟨.up,"x",1⟩ (by native_decide)
+  change 1 * x "x" + 0 = 0 + 2 at eq
+  change x "x" ≤ 1 at up
+  omega
+

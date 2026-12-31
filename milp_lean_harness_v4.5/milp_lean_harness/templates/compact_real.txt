@@ -1,0 +1,74 @@
+
+/-! The compact model is data emitted by Python, independent of Source.parse. -/
+namespace Compact
+
+structure Body where
+  objName : String
+  offset : Scalar
+  objective : Terms
+  variables : List Variable
+  rows : List Row
+
+def number (s : String) : Option Scalar := do
+  match s.splitOn "/" with
+  | [n] => return (← n.toInt?, 1)
+  | [n,d] =>
+    let den ← d.toNat?
+    guard (den > 0)
+    return (← n.toInt?, den)
+  | _ => none
+
+def bound (s : String) : Option (Option Scalar) :=
+  if s == "_" then some none else (number s).map some
+
+def terms (xs : List String) : Option Terms := do
+  let mut name : Option String := none
+  let mut out : Array (String × Scalar) := #[]
+  for field in xs do
+    match name with
+    | none =>
+      guard (!field.isEmpty)
+      name := some field
+    | some n =>
+      out := out.push (n, ← number field)
+      name := none
+  guard name.isNone
+  return out.toList
+
+def decode (text : String) : Option Body := do
+  let first :: lines := text.splitOn "\n" | none
+  let "O" :: obj :: offset :: coef := first.splitOn "\t" | none
+  guard (!obj.isEmpty)
+  let mut vs : Array Variable := #[]
+  let mut rs : Array Row := #[]
+  for line in lines do
+    match line.splitOn "\t" with
+    | ["V", name, domain, lo, hi] =>
+      guard (rs.isEmpty && !name.isEmpty)
+      let k ← match domain with
+        | "integer" => some Domain.integer
+        | "continuous" => some Domain.continuous
+        | _ => none
+      vs := vs.push ⟨name, k, ← bound lo, ← bound hi⟩
+    | "R" :: name :: sense :: rhs :: span :: xs =>
+      guard (!name.isEmpty)
+      let k ← match sense with
+        | "E" => some Sense.eq
+        | "L" => some Sense.le
+        | "G" => some Sense.ge
+        | _ => none
+      rs := rs.push ⟨name, k, ← number rhs, ← bound span, ← terms xs⟩
+    | _ => none
+  return ⟨obj, ← number offset, ← terms coef, vs.toList, rs.toList⟩
+
+def decoded := decode (include_str "data" / "model.tsv")
+
+-- A malformed file must stop compilation. There is no fallback model.
+theorem decoded_ok : decoded.isSome = true := by native_decide
+def body : Body := decoded.get decoded_ok
+
+def assemble (dir : Direction) : MILP :=
+  ⟨dir, body.objName, body.offset, body.objective, body.variables, body.rows⟩
+
+end Compact
+

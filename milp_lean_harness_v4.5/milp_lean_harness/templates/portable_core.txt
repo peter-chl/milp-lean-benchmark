@@ -1,0 +1,29 @@
+import Std
+
+namespace Portable
+
+/-- Exact data format. Each scalar pair is numerator and positive denominator. -/
+abbrev Scalar := Int × Nat
+abbrev Terms := List (String × Scalar)
+inductive Domain where | integer | continuous
+inductive Direction where | min | max
+inductive Sense where | eq | le | ge
+structure Variable where
+  name : String
+  domain : Domain
+  lower : Option Scalar
+  upper : Option Scalar
+structure Row where
+  name : String
+  sense : Sense
+  rhs : Scalar
+  signedRange : Option Scalar
+  coefficients : Terms
+structure MILP where
+  direction : Direction
+  objName : String
+  offset : Scalar
+  objective : Terms
+  variables : List Variable
+  rows : List Row
+

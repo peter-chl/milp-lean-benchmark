@@ -1,0 +1,10 @@
+def readBack (m : Portable.MILP) : Deck :=
+  let vs := m.variables.map fun v =>
+    Column.mk v.name (match v.domain with | .integer => true | .continuous => false) v.lower v.upper
+  let rs := m.rows.map fun r =>
+    Row.mk r.name (match r.sense with | .eq => "E" | .le => "L" | .ge => "G")
+      r.rhs r.signedRange r.coefficients
+  ⟨(match m.direction with | .min => true | .max => false),m.objName,m.offset,m.objective,vs,rs⟩
+
+def ModelMatch : Prop := parsed = some (readBack Portable.model)
+theorem model_match : ModelMatch := by unfold ModelMatch; native_decide

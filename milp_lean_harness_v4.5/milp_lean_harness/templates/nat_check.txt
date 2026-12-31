@@ -1,0 +1,35 @@
+open Cert
+
+def nonneg (q : Q) : Option Nat := do
+  guard (q.2 == 1 && q.1 >= 0)
+  return q.1.toNat
+
+def natMatrix (d : Deck) : Option Matrix := do
+  guard (d.offset == zero)
+  let obj ← d.cost.mapM fun (v,q) => do pure (v, ← nonneg q)
+  let mut rs := #[]
+  for r in d.rows do
+    guard (r.span.isNone && (r.kind == "L" || r.kind == "E"))
+    let mut pos := #[]
+    let mut neg := #[]
+    for (v,q) in r.coefficients do
+      guard (q.2 == 1)
+      if q.1 < 0 then neg := neg.push (v,q.1.natAbs)
+      else pos := pos.push (v,q.1.toNat)
+    rs := rs.push (MatrixRow.mk r.name (if r.kind == "E" then .eq else .le)
+      pos.toList neg.toList (← nonneg r.rhs))
+  let mut bs := #[]
+  for v in d.columns do
+    guard v.integer
+    let lo ← nonneg (← v.lower)
+    if let some q := v.upper then
+      let hi ← nonneg q
+      if lo == hi then bs := bs.push (Limit.mk .fx v.name hi)
+      else
+        if lo > 0 then bs := bs.push (Limit.mk .low v.name lo)
+        bs := bs.push (Limit.mk .up v.name hi)
+    else bs := bs.push (Limit.mk .low v.name lo)
+  return ⟨d.minimize,d.objective,obj,rs.toList,bs.toList⟩
+
+def ModelMatch : Prop := parsed.bind natMatrix = some Cert.model
+theorem model_match : ModelMatch := by unfold ModelMatch; native_decide

@@ -1,0 +1,89 @@
+abbrev QVal := String → ℚ
+def qscalar (q : Scalar) : ℚ := (q.1 : ℚ) / q.2
+def qlinear (x : QVal) (a : Terms) : ℚ :=
+  (a.map fun term => qscalar term.2 * x term.1).sum
+def qobjective (x : QVal) : ℚ := qscalar model.offset + qlinear x model.objective
+
+/-- Distance reference only. Neither the assignment nor any activity uses this value. -/
+def nearestInteger (n : ℚ) : ℤ := (2*n.num + (n.den : ℤ)) / (2*(n.den : ℤ))
+
+def variableCheck (x : QVal) (e : ℚ) (v : Variable) : Prop :=
+  (match v.domain with
+   | .integer => |x v.name - (nearestInteger (x v.name) : ℚ)| ≤ e
+   | .continuous => True) ∧
+  (∀ q ∈ v.lower, qscalar q ≤ x v.name + e) ∧
+  (∀ q ∈ v.upper, x v.name ≤ qscalar q + e)
+
+def rowCheck (x : QVal) (e : ℚ) (r : Row) : Prop :=
+  let a := qlinear x r.coefficients
+  let b := qscalar r.rhs
+  match r.sense, r.signedRange with
+  | .eq, none => a ≤ b + e ∧ b ≤ a + e
+  | .le, none => a ≤ b + e
+  | .ge, none => b ≤ a + e
+  | .le, some t => b - |qscalar t| ≤ a + e ∧ a ≤ b + e
+  | .ge, some t => b ≤ a + e ∧ a ≤ b + |qscalar t| + e
+  | .eq, some t => min b (b + qscalar t) ≤ a + e ∧ a ≤ max b (b + qscalar t) + e
+
+instance (x : QVal) (e : ℚ) (v : Variable) : Decidable (variableCheck x e v) := by
+  unfold variableCheck
+  split <;> infer_instance
+instance (x : QVal) (e : ℚ) (r : Row) : Decidable (rowCheck x e r) := by
+  unfold rowCheck
+  dsimp only
+  split <;> infer_instance
+
+def Within (x : QVal) (e : ℚ) : Prop :=
+  0 ≤ e ∧ (∀ v ∈ model.variables, variableCheck x e v) ∧
+  (∀ r ∈ model.rows, rowCheck x e r)
+instance (x : QVal) (e : ℚ) : Decidable (Within x e) := by
+  unfold Within
+  infer_instance
+
+noncomputable def liftVal (x : QVal) : Val := fun n => (x n : ℝ)
+
+theorem castScalar (q : Scalar) : scalar q = (qscalar q : ℝ) := by
+  simp [scalar,qscalar]
+
+theorem castLinear (x : QVal) (a : Terms) :
+    linear (liftVal x) a = (qlinear x a : ℝ) := by
+  induction a with
+  | nil => simp [linear,qlinear]
+  | cons t a ih =>
+    unfold linear qlinear at *
+    simp only [List.map_cons, List.sum_cons, Rat.cast_add, Rat.cast_mul, castScalar, liftVal] at *
+    rw [ih]
+
+theorem castObjective (x : QVal) :
+    objective (liftVal x) = (qobjective x : ℝ) := by
+  unfold objective qobjective
+  rw [castLinear,castScalar,Rat.cast_add]
+
+theorem exactFeasible (x : QVal) (h : Within x 0) : Feasible (liftVal x) := by
+  constructor
+  · intro v hv
+    obtain ⟨hi,hl,hu⟩ := h.2.1 v hv
+    refine ⟨?_,?_,?_⟩
+    · cases hd : v.domain with
+      | continuous => trivial
+      | integer =>
+        rw [hd] at hi
+        have eq : x v.name = (nearestInteger (x v.name) : ℚ) :=
+          sub_eq_zero.mp (abs_nonpos_iff.mp hi)
+        exact ⟨nearestInteger (x v.name), (congrArg (fun a : ℚ => (a : ℝ)) eq).trans (Rat.cast_intCast _)⟩
+    · intro q hq
+      rw [castScalar]
+      exact Rat.cast_le.mpr (by simpa using hl q hq)
+    · intro q hq
+      rw [castScalar]
+      exact Rat.cast_le.mpr (by simpa using hu q hq)
+  · intro r hr
+    have hh := h.2.2 r hr
+    unfold rowCheck at hh
+    unfold rowOK
+    rw [castLinear, castScalar]
+    cases hs : r.sense <;> cases ht : r.signedRange <;>
+      simp only [hs,ht,add_zero,castScalar,← Rat.cast_abs,← Rat.cast_sub,
+        ← Rat.cast_add,← Rat.cast_min,← Rat.cast_max,Rat.cast_le] at hh ⊢
+    all_goals first | exact hh | exact congrArg (fun a : ℚ => (a : ℝ)) (le_antisymm hh.1 hh.2)
+
