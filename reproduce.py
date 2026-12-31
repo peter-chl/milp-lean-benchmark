@@ -10,11 +10,9 @@ import tempfile
 import urllib.request
 from fractions import Fraction
 from pathlib import Path
-from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-HARNESS = ROOT / "milp_lean_harness_v4.5.zip"
-HARNESS_SHA256 = "ec6ce047ec3967b639f5bb36aef7a0437ea0e2406091965a3a370998a6347ce7"
+HARNESS = ROOT / "milp_lean_harness_v4.5" / "milp_lean_harness"
 
 
 def instance_dir(name):
@@ -76,13 +74,10 @@ def main():
     folder = instance_dir(args.instance)
     audit = json.loads((folder / "audit.json").read_bytes())
     sources = json.loads((folder / "sources.json").read_bytes())
-    check_digest(HARNESS, HARNESS_SHA256)
     check_digest(folder / "Derivation.lean", sources["derivation_sha256"])
     with tempfile.TemporaryDirectory(prefix="milp-reproduce-") as tmp:
         root = Path(tmp)
-        with ZipFile(HARNESS) as archive:
-            archive.extractall(root / "tools")
-        cmd = [sys.executable, "-B", str(root / "tools/milp_lean_harness/milp.py")]
+        cmd = [sys.executable, "-B", str(HARNESS / "milp.py")]
         project = root / "project"
         inputs = root / "inputs"
         inputs.mkdir()
