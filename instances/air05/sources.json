@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "339f206c1bd532104de7978248717f29fc8d4c8033e13886fb99adf465c281e8",
+  "derivation_sha256": "e9ecbfd9953b44bfd94528d824bcb0b0110d440adfc0edd7a18671ceed606e1a",
+  "mps": {
+    "filename": "air05.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/air05.mps.gz"
+  },
+  "solution": {
+    "filename": "air05.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/air05/1/air05.sol.gz"
+  }
+}

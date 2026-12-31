@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "ee60cea21c4ec9e1dff0dceadebea81b32b1101ef96ecc00a3b8271ef459423b",
+  "derivation_sha256": "97b7386e1f807ce3f8ebe5abd1a066706230d6090d33c5f1789a02dfbf6ff189",
+  "mps": {
+    "filename": "markshare2.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/markshare2.mps.gz"
+  },
+  "solution": {
+    "filename": "markshare2.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/markshare2/1/markshare2.sol.gz"
+  }
+}

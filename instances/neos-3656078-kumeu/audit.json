@@ -1,0 +1,41 @@
+{
+  "candidate_source": "supplied",
+  "difference_count": 0,
+  "differences": [],
+  "feasibility_tolerance": "1/1000000",
+  "gap_fraction": "0",
+  "goal": "Global optimality for supplied solution, value = -65861/5, required lower bound = -65861/5",
+  "input_sha256": "3cb3b92b40bc61962290363024c108326854ee669ad9c13c22d48f61328c15f0",
+  "left": {
+    "integer": 14210,
+    "matrix_entries": 59292,
+    "objective": "R17657",
+    "objective_entries": 2,
+    "rows": 17656,
+    "sense": "min",
+    "sha256": "2ff9b5a0999a098469a40c51ec21ecbcad5e0a9c47b651f9f7ce109fddf6c97d",
+    "variables": 14870
+  },
+  "marker_upper": "one",
+  "model_encoding": "compact-real-v1",
+  "omitted_count": 0,
+  "original_violations": 0,
+  "payload_sha256": "097299c605755894ec42e680798427d9bb42eff4ef4711734ce99c1bf60a00f9",
+  "profile": "Real",
+  "right": {
+    "integer": 14210,
+    "matrix_entries": 59292,
+    "objective": "R17657",
+    "objective_entries": 2,
+    "rows": 17656,
+    "sense": "min",
+    "sha256": "2ff9b5a0999a098469a40c51ec21ecbcad5e0a9c47b651f9f7ce109fddf6c97d",
+    "variables": 14870
+  },
+  "solution_sha256": "93a932ec6f37626a207cb3690576a8a6c6eec40d2906189cf65d15006ec8ed8d",
+  "sparse": "auto",
+  "stack_kib": 65536,
+  "status": "MATCH",
+  "status_of_candidate": "original_exact",
+  "truncated": false
+}

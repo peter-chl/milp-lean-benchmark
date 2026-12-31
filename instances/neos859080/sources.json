@@ -1,0 +1,8 @@
+{
+  "statement_sha256": "ff88c28eff8f2186f1475c3f392c8478c5980f9894a93f26a0a391788eadfaf4",
+  "derivation_sha256": "5a1edecd74a650135306acc905b8c84ce8d208b620418ba44290f96fd95e0fd3",
+  "mps": {
+    "filename": "neos859080.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/neos859080.mps.gz"
+  }
+}

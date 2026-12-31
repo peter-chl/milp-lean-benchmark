@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "8d7db55a20dce3a3ea78f364feaaac620d3e50c9de264ff52159fb84e4dc9933",
+  "derivation_sha256": "1c478102ac1181fa2428e586c8ceac113848ee7ae8db0f88f58eb814ab6ca9bb",
+  "mps": {
+    "filename": "map10.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/map10.mps.gz"
+  },
+  "solution": {
+    "filename": "map10.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/map10/2/map10.sol.gz"
+  }
+}

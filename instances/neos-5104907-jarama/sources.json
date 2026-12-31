@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "b35582be3ddea29ef008a2ba393b38dc190bda1d7ee19537dcffdf9c6504fad0",
+  "derivation_sha256": "917c7085837b2898f9267f6dcb915dc651616f39145f1f00b682cf162934b315",
+  "mps": {
+    "filename": "neos-5104907-jarama.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/neos-5104907-jarama.mps.gz"
+  },
+  "solution": {
+    "filename": "neos-5104907-jarama.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/neos-5104907-jarama/1/neos-5104907-jarama.sol.gz"
+  }
+}

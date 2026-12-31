@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "5ea20970f88a153b4b3ac9c488192bb42a4a7180ae08d9796a1e710f4d070ddd",
+  "derivation_sha256": "68d6c7ad43e6a3de59329b5e953673a793188d4eca804c1297a2645d5d3b480d",
+  "mps": {
+    "filename": "neos-3381206-awhea.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/neos-3381206-awhea.mps.gz"
+  },
+  "solution": {
+    "filename": "neos-3381206-awhea.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/neos-3381206-awhea/1/neos-3381206-awhea.sol.gz"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "difference_count": 0,
+  "differences": [],
+  "gap_fraction": null,
+  "goal": "infeasibility",
+  "input_sha256": "bace2c785ab613cdd997b74197a44eca35b7b7871b18e4d958a9e83fa5ee205b",
+  "left": {
+    "integer": 160,
+    "matrix_entries": 1280,
+    "objective": "z",
+    "objective_entries": 80,
+    "rows": 164,
+    "sense": "min",
+    "sha256": "bdd2d6047e857ad7c9f5f58cb962ffbdf93bb3a48f96278f3e5aa352f3571b46",
+    "variables": 160
+  },
+  "marker_upper": "reject",
+  "model_encoding": "compact-real-v1",
+  "payload_sha256": "a4552686d3ed6a32a391c9ff92504197762409247b9b9cff22daa4c28654d7e1",
+  "profile": "Real",
+  "right": {
+    "integer": 160,
+    "matrix_entries": 1280,
+    "objective": "z",
+    "objective_entries": 80,
+    "rows": 164,
+    "sense": "min",
+    "sha256": "bdd2d6047e857ad7c9f5f58cb962ffbdf93bb3a48f96278f3e5aa352f3571b46",
+    "variables": 160
+  },
+  "solution_sha256": null,
+  "sparse": "auto",
+  "stack_kib": 65536,
+  "status": "MATCH",
+  "truncated": false
+}

@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "73c976cce5d4e089144bfd97545c173a6c5cf53306ab40e6917e724864a696f3",
+  "derivation_sha256": "cce19bd6d7d1fa46ba825f458d167338015802dca3465dc27daee4c08880e177",
+  "mps": {
+    "filename": "ns1644855.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/ns1644855.mps.gz"
+  },
+  "solution": {
+    "filename": "ns1644855.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/ns1644855/2/ns1644855.sol.gz"
+  }
+}

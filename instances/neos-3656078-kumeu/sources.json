@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "0d4998524c981cd0df822ce8db8901950f2f2e6fef9223452f9bc19baeb0f733",
+  "derivation_sha256": "d83ab0b9a453a09a278c4ed46377e948c2cc50a5e377e3432eb3451b382e9c72",
+  "mps": {
+    "filename": "neos-3656078-kumeu.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/neos-3656078-kumeu.mps.gz"
+  },
+  "solution": {
+    "filename": "neos-3656078-kumeu.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/neos-3656078-kumeu/2/neos-3656078-kumeu.sol.gz"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "026e4962a248a2a19599a23f1d18e07e6cf62400b1983e9b33e3d2b8a4be2dda",
+  "derivation_sha256": "d82688ec4147829e02cabfaa282af2152feea9b9db0872c909dfe8390c1b1647",
+  "mps": {
+    "filename": "fiball.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/fiball.mps.gz"
+  },
+  "solution": {
+    "filename": "fiball.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/fiball/1/fiball.sol.gz"
+  }
+}

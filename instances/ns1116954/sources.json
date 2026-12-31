@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "610b411a09279bef8fd2732c83868d2a4213dbf14405bedf85babfbc21aeca06",
+  "derivation_sha256": "0f72ce1ab1dc6e84569786ac7f73812e7cfe2d6d3e30056d5e0ff45a6143b6a8",
+  "mps": {
+    "filename": "ns1116954.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/ns1116954.mps.gz"
+  },
+  "solution": {
+    "filename": "ns1116954.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/ns1116954/1/ns1116954.sol.gz"
+  }
+}

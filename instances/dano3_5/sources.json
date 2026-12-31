@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "8a547e8202a8aa6e049da8df4a1e0710addfc01d17f0ab6d61ba4ca43554317b",
+  "derivation_sha256": "1bbbefb1e4b573c3eca5d6a95cea39665194d7e0d61b5bf9456c62be399e0371",
+  "mps": {
+    "filename": "dano3_5.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/dano3_5.mps.gz"
+  },
+  "solution": {
+    "filename": "dano3_5.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/dano3_5/1/dano3_5.sol.gz"
+  }
+}
