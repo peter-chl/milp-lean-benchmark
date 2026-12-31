@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "f32fd3da5adcaf155bb768b5f78bdfe694130ffdd850a0076fe3af1c71c4e4fb",
+  "derivation_sha256": "ddcf99172948a2931b47614616c509f1c761b5ffe83f9fffd141a82813524c18",
+  "mps": {
+    "filename": "netdiversion.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/netdiversion.mps.gz"
+  },
+  "solution": {
+    "filename": "netdiversion.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/netdiversion/2/netdiversion.sol.gz"
+  }
+}

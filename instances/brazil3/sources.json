@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "2ea7b53673511403884f062f1cdf63511e975f2b9888531e32d728749d60cb7c",
+  "derivation_sha256": "f404bba10340fb6ee1a64c046f5be4a6d5399dea3b635a1bb59b27b850a8c0a7",
+  "mps": {
+    "filename": "brazil3.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/brazil3.mps.gz"
+  },
+  "solution": {
+    "filename": "brazil3.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/brazil3/1/brazil3.sol.gz"
+  }
+}

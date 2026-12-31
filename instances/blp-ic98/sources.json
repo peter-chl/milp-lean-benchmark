@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "a65b30dae5bd5b4ace0b098d1c88d8211e77e3fe6f162909d923202f25dba46d",
+  "derivation_sha256": "4b643e41a4077cb1793f7ccded69d0c485abe88ca0c99b7a0269fdf59d835eb8",
+  "mps": {
+    "filename": "blp-ic98.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/blp-ic98.mps.gz"
+  },
+  "solution": {
+    "filename": "blp-ic98.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/blp-ic98/2/blp-ic98.sol.gz"
+  }
+}

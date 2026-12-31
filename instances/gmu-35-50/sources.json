@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "f24749b16dd0344bd2479f17185dd526faf835ac2ce44a8acf4d2965d8087074",
+  "derivation_sha256": "648be98f7c5dbb72873fdf7637e8b16dead410b35c27c6093524a6212769ade4",
+  "mps": {
+    "filename": "gmu-35-50.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/gmu-35-50.mps.gz"
+  },
+  "solution": {
+    "filename": "gmu-35-50.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/gmu-35-50/2/gmu-35-50.sol.gz"
+  }
+}

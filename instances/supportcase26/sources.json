@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "a291b416e030917d11eaa0ddcf990eeb1fa16e58ec8cd54bcb2f0ceb8c984fc3",
+  "derivation_sha256": "690ac3ed9e10739e25eaa6104fe7ffdf50c2dbe3f4275a42060fc31fc2976ba6",
+  "mps": {
+    "filename": "supportcase26.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/supportcase26.mps.gz"
+  },
+  "solution": {
+    "filename": "supportcase26.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/supportcase26/1/supportcase26.sol.gz"
+  }
+}
