@@ -1,0 +1,12 @@
+{
+  "statement_sha256": "dc24a942ba8884b8bf399c0feee21970e9e17947fd474d005ad2579ab7a8fce9",
+  "derivation_sha256": "78e4ee8ec30c7655e56c085e17ab9fa66fd2c45769baabf3f05c31f57df096f5",
+  "mps": {
+    "filename": "rocI-4-11.mps.gz",
+    "url": "https://miplib.zib.de/WebData/instances/rocI-4-11.mps.gz"
+  },
+  "solution": {
+    "filename": "rocI-4-11.sol.gz",
+    "url": "https://miplib.zib.de/downloads/solutions/rocI-4-11/1/rocI-4-11.sol.gz"
+  }
+}
